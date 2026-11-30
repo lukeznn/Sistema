@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de PDF</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+<h1>Gerador de PDF com Assinatura</h1>
+<textarea id="texto" placeholder="Digite o texto aqui"></textarea>
+<input type="text" id="assinatura" placeholder="Sua assinatura">
+<button id="gerar">Gerar PDF</button>
+<div class="preview">
+<canvas id="pdf-canvas"></canvas>
+<div class="slider">
+<button id="prev">←</button>
+<span id="page-num">1/1</span>
+<button id="next">→</button>
+</div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
+<script src="/static/script.js"></script>
+</body>
+</html>
