@@ -1,26 +1,133 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<title>Gerador de PDF</title>
-<link rel="stylesheet" href="/static/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#090d16">
+    <meta name="description" content="Crie documentos PDF personalizados com assinatura digital.">
+
+    <title>Gerador de PDF | Assinatura</title>
+
+    <link rel="stylesheet" href="./static/style.css">
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"
+        defer>
+    </script>
+
+    <script src="./static/script.js" defer></script>
 </head>
+
 <body>
-<div class="container">
-<h1>Gerador de PDF com Assinatura</h1>
-<textarea id="texto" placeholder="Digite o texto aqui"></textarea>
-<input type="text" id="assinatura" placeholder="Sua assinatura">
-<button id="gerar">Gerar PDF</button>
-<div class="preview">
-<canvas id="pdf-canvas"></canvas>
-<div class="slider">
-<button id="prev">←</button>
-<span id="page-num">1/1</span>
-<button id="next">→</button>
-</div>
-</div>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
-<script src="/static/script.js"></script>
+
+    <main class="container">
+
+        <header class="header">
+            <div class="brand">
+                <span class="brand-icon">PDF</span>
+                <span class="brand-name">PDF Studio</span>
+            </div>
+
+            <span class="status">
+                <span class="status-dot"></span>
+                Ferramenta online
+            </span>
+        </header>
+
+        <section class="intro">
+            <span class="eyebrow">DOCUMENTOS DIGITAIS</span>
+
+            <h1>Gerador de PDF</h1>
+
+            <p>
+                Transforme seus textos em documentos PDF
+                com assinatura personalizada.
+            </p>
+        </section>
+
+        <section class="editor">
+
+            <div class="section-heading">
+                <h2>Seu documento</h2>
+                <span class="step">01</span>
+            </div>
+
+            <label for="texto">Conteúdo do documento</label>
+
+            <textarea
+                id="texto"
+                placeholder="Digite ou cole o conteúdo do seu documento aqui..."
+            ></textarea>
+
+            <label for="assinatura">Assinatura</label>
+
+            <input
+                type="text"
+                id="assinatura"
+                placeholder="Digite seu nome ou assinatura..."
+            >
+
+            <button id="gerar" type="button">
+                <span>Gerar PDF</span>
+                <span aria-hidden="true">→</span>
+            </button>
+
+        </section>
+
+        <section class="preview-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Visualização</h2>
+                    <p>Prévia do documento gerado</p>
+                </div>
+
+                <span class="step">02</span>
+            </div>
+
+            <div class="preview">
+
+                <canvas id="pdf-canvas">
+                    Seu navegador não suporta a visualização
+                    deste documento.
+                </canvas>
+
+                <div class="slider">
+
+                    <button
+                        id="prev"
+                        type="button"
+                        aria-label="Página anterior"
+                    >
+                        ←
+                    </button>
+
+                    <span id="page-num" aria-live="polite">
+                        1/1
+                    </span>
+
+                    <button
+                        id="next"
+                        type="button"
+                        aria-label="Próxima página"
+                    >
+                        →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <p>PDF Studio · Gerador de documentos</p>
+            <span>Desenvolvido para facilitar seu trabalho.</span>
+        </footer>
+
+    </main>
+
 </body>
 </html>
