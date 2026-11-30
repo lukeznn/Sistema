@@ -1,0 +1,215 @@
+
+/* ==============================
+   GERADOR DE PDF COM ASSINATURA
+   ============================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #090d16;
+    --surface: #111827;
+    --surface-light: #1b2638;
+    --border: #273449;
+    --primary: #3978f6;
+    --primary-hover: #2862d8;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(circle at top, #172746 0%, transparent 45%),
+        var(--background);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    padding: 35px;
+    background: rgba(17, 24, 39, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* TÍTULO */
+
+h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+/* TEXTAREA */
+
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 220px;
+    resize: vertical;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.7;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+textarea:focus,
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(57, 120, 246, 0.15);
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: #64748b;
+}
+
+/* ASSINATURA */
+
+input[type="text"] {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 18px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+}
+
+/* BOTÕES */
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 22px;
+    background: var(--primary);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#gerar {
+    width: 100%;
+    padding: 16px;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+/* PREVIEW */
+
+.preview {
+    width: 100%;
+    padding: 22px;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* CANVAS / PDF */
+
+#pdf-canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    background: white;
+    border-radius: 3px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* NAVEGAÇÃO */
+
+.slider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.slider button {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#page-num {
+    min-width: 45px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 22px 16px;
+        border-radius: 15px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    textarea {
+        min-height: 180px;
+    }
+
+    .preview {
+        padding: 12px;
+    }
+}
